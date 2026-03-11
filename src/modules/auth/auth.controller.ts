@@ -23,7 +23,7 @@ export class AuthController {
     return this.authService.login(user);
   }
 
-  @ApiBearerAuth()
+  
   @Post('logout')
   @ApiOperation({ summary: 'Logout user' })
   @ApiResponse({ status: 200, description: 'User successfully logged out.' })

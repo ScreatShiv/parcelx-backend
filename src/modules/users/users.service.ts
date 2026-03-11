@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -13,10 +14,13 @@ export class UsersService {
   ) {}
 
   async create(createUserDto: CreateUserDto) {
-    const { firstName, lastName, email, isActive, roleId, password } = createUserDto;
+    // Hash the password before creating the user
+    const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
+    const userToCreate = { ...createUserDto, password: hashedPassword };
+    const { firstName, lastName, email, isActive, roleId } = userToCreate;
     await this.usersRepository.query(
       'CALL lg_masters.sp_create_user($1, $2, $3, $4, $5, $6)',
-      [firstName, lastName, email, isActive ?? true, roleId, password],
+      [firstName, lastName, email, isActive ?? true, roleId, hashedPassword],
     );
     return { message: 'User created successfully' };
   }

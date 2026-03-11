@@ -2,8 +2,13 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { RolesService } from './roles.service';
 import { CreateRoleDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Roles } from '../../common/decorators/roles.decorator';
 
+@ApiTags('roles')
+@ApiBearerAuth()
 @Controller('roles')
+@Roles('Admin') // All endpoints in this controller require Admin role
 export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 

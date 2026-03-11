@@ -36,35 +36,10 @@ export class AuthService {
   }
 
   async login(user: any) {
-    if (user.accessToken) {
-      try {
-        const publicKeyPath = path.join(__dirname, '../../../secrets/public.pem');
-        const publicKey = fs.readFileSync(publicKeyPath, 'utf8');
-        await this.jwtService.verifyAsync(user.accessToken, {
-          secret: publicKey,
-          algorithms: ['RS256'],
-        });
-        
-        // If token is valid, return it
-        this.logger.log(`Valid existing token found for user ${user.id}, reusing it.`);
-        return {
-          access_token: user.accessToken,
-          user: {
-            id: user.id,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email,
-            roleId: user.roleId,
-            isActive: user.isActive,
-          },
-        };
-      } catch (e) {
-        this.logger.warn(`Existing token for user ${user.id} is invalid or expired: ${e.message}`);
-        // Token expired or invalid, proceed to generate new one
-      }
-    }
+    // Logic to reuse token removed as per user request
+    // if (user.accessToken) { ... }
 
-    const payload = { username: user.email, sub: user.id, role: user.roleId };
+    const payload = { username: user.email, sub: user.id, role: user.roleId, userRole: user.roleName };
     const accessToken = this.jwtService.sign(payload);
     await this.usersService.updateAccessToken(user.id, accessToken);
 
