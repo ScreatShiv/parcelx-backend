@@ -13,6 +13,7 @@ import { JwtAuthGuard } from './modules/auth/jwt-auth.guard';
 import { RolesGuard } from './modules/auth/roles.guard';
 import { LoggerModule } from 'nestjs-pino';
 import { ResponseTransformInterceptor } from './common/interceptors/response.interceptor';
+import { MasterConfigModule } from './modules/master-config/master-config.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { ResponseTransformInterceptor } from './common/interceptors/response.int
     UsersModule,
     RolesModule,
     AuthModule,
+    MasterConfigModule,
   ],
   controllers: [AppController],
   providers: [
